@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RyedzHTC - Realtime DB</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        #app {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        .hidden { display: none !important; }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin: 5px 0;
+        }
+        button:hover { opacity: 0.9; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        #messages {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            background: #f8f9fa;
+        }
+        .message {
+            margin: 5px 0;
+            padding: 8px 12px;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+        .message.sent {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+        .message.received {
+            background: white;
+            border: 1px solid #e0e0e0;
+        }
+        .message small {
+            font-size: 10px;
+            opacity: 0.7;
+            display: block;
+            margin-top: 3px;
+        }
+        #header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        #myId {
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        #notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <div id="header">
+            <span class="logo">RyedzHTC</span>
+            <span id="myId" class="hidden">📋 ID Saya</span>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection">
+            <h2 style="margin-bottom: 20px; text-align: center;">Selamat Datang di RyedzHTC</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 30px;">Chat real-time dengan ID unik</p>
+            <button id="loginBtn">
+                <img src="https://www.google.com/favicon.ico" width="20" height="20" style="vertical-align: middle; margin-right: 10px;">
+                Login dengan Google
+            </button>
+            <p id="loginStatus" style="text-align: center; margin-top: 20px; color: #666;"></p>
+        </div>
+
+        <!-- Main Section (setelah login) -->
+        <div id="mainSection" class="hidden">
+            <!-- Profile Card -->
+            <div class="card">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <img id="userAvatar" src="" width="50" height="50" style="border-radius: 50%;">
+                    <div>
+                        <div id="userName" style="font-weight: bold;"></div>
+                        <div id="userEmail" style="font-size: 12px; color: #666;"></div>
+                    </div>
+                </div>
+                <div style="background: #e0e0e0; padding: 10px; border-radius: 5px; font-family: monospace; word-break: break-all;">
+                    ID: <span id="userId"></span>
+                    <button id="copyIdBtn" style="width: auto; padding: 5px 10px; margin-top: 5px;">Copy</button>
+                </div>
+            </div>
+
+            <!-- Cari User -->
+            <div class="card">
+                <h4>Cari Teman Chat:</h4>
+                <input type="text" id="searchId" placeholder="Masukkan ID pengguna lain">
+                <button id="searchBtn">Cari User</button>
+                <div id="searchResult" style="margin-top: 10px;"></div>
+            </div>
+
+            <!-- Chat Area -->
+            <div id="chatArea" class="hidden">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                    <div style="width: 40px; height: 40px; background: #667eea; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;" id="chatAvatar"></div>
+                    <div>
+                        <div id="chatWithName" style="font-weight: bold;"></div>
+                        <div id="chatStatus" style="font-size: 12px;">⚪ Offline</div>
+                    </div>
+                </div>
+                
+                <div id="messages"></div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="messageInput" placeholder="Ketik pesan..." style="flex: 1;">
+                    <button id="sendBtn" style="width: auto; padding: 12px 20px;">Kirim</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification"></div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Firebase Config
+        const firebaseConfig = {
+            apiKey: "AIzaSyDlJwwL4qGleoiJ65vwfzmYyZ1OWDygnhw",
+            authDomain: "draznews.firebaseapp.com",
+            databaseURL: "https://draznews-default-rtdb.firebaseio.com",
+            projectId: "draznews",
+            storageBucket: "draznews.firebasestorage.app",
+            messagingSenderId: "169063075153",
+            appId: "1:169063075153:web:b3cd52d3f34d768dafd770"
+        };
+
+        // Initialize
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.database();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        // DOM Elements
+        const loginSection = document.getElementById('loginSection');
+        const mainSection = document.getElementById('mainSection');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginStatus = document.getElementById('loginStatus');
+        const myId = document.getElementById('myId');
+        const userName = document.getElementById('userName');
+        const userEmail = document.getElementById('userEmail');
+        const userId = document.getElementById('userId');
+        const userAvatar = document.getElementById('userAvatar');
+        const copyIdBtn = document.getElementById('copyIdBtn');
+        const searchId = document.getElementById('searchId');
+        const searchBtn = document.getElementById('searchBtn');
+        const searchResult = document.getElementById('searchResult');
+        const chatArea = document.getElementById('chatArea');
+        const messagesDiv = document.getElementById('messages');
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatWithName = document.getElementById('chatWithName');
+        const chatStatus = document.getElementById('chatStatus');
+        const chatAvatar = document.getElementById('chatAvatar');
+        const notification = document.getElementById('notification');
+
+        let currentUser = null;
+        let targetUserId = null;
+        let messagesRef = null;
+
+        // Notifikasi
+        function showNotif(msg) {
+            notification.textContent = msg;
+            notification.style.display = 'block';
+            setTimeout(() => { notification.style.display = 'none'; }, 3000);
+        }
+
+        // Minta izin notifikasi
+        if ('Notification' in window) {
+            Notification.requestPermission();
+        }
+
+        // Login
+        loginBtn.onclick = () => {
+            loginStatus.textContent = "Mencoba login...";
+            auth.signInWithPopup(provider)
+                .then(result => {
+                    loginStatus.textContent = "Login berhasil!";
+                    showNotif('Selamat datang di RyedzHTC! 🎉');
+                })
+                .catch(error => {
+                    loginStatus.textContent = "Error: " + error.message;
+                    showNotif('Gagal login: ' + error.message);
+                });
+        };
+
+        // Auth State
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                currentUser = user;
+                
+                // Update UI
+                loginSection.classList.add('hidden');
+                mainSection.classList.remove('hidden');
+                myId.classList.remove('hidden');
+                
+                userName.textContent = user.displayName;
+                userEmail.textContent = user.email;
+                userId.textContent = user.uid;
+                userAvatar.src = user.photoURL || 'https://www.google.com/favicon.ico';
+
+                // Simpan ke Realtime Database
+                await db.ref('users/' + user.uid).set({
+                    name: user.displayName,
+                    email: user.email,
+                    photo: user.photoURL,
+                    online: true,
+                    lastSeen: new Date().toISOString()
+                });
+
+                // Set offline saat logout
+                window.addEventListener('beforeunload', () => {
+                    db.ref('users/' + user.uid).update({
+                        online: false,
+                        lastSeen: new Date().toISOString()
+                    });
+                });
+
+            } else {
+                loginSection.classList.remove('hidden');
+                mainSection.classList.add('hidden');
+                myId.classList.add('hidden');
+                chatArea.classList.add('hidden');
+            }
+        });
+
+        // Copy ID
+        myId.onclick = copyIdBtn.onclick = () => {
+            navigator.clipboard.writeText(currentUser.uid);
+            showNotif('ID berhasil di-copy! 📋');
+        };
+
+        // Cari User
+        searchBtn.onclick = async () => {
+            const id = searchId.value.trim();
+            if (!id) {
+                showNotif('Masukkan ID user');
+                return;
+            }
+
+            if (id === currentUser.uid) {
+                showNotif('Itu ID kamu sendiri!');
+                return;
+            }
+
+            searchResult.innerHTML = 'Mencari...';
+
+            try {
+                const snapshot = await db.ref('users/' + id).once('value');
+                const userData = snapshot.val();
+
+                if (userData) {
+                    searchResult.innerHTML = `
+                        <div style="padding: 10px; background: #e8f0fe; border-radius: 10px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img src="${userData.photo || 'https://www.google.com/favicon.ico'}" width="40" height="40" style="border-radius: 50%;">
+                                <div>
+                                    <strong>${userData.name}</strong><br>
+                                    <span style="font-size: 12px;">${userData.online ? '🟢 Online' : '⚪ Offline'}</span>
+                                </div>
+                            </div>
+                            <button id="startChatBtn" style="margin-top: 10px;">Mulai Chat</button>
+                        </div>
+                    `;
+
+                    document.getElementById('startChatBtn').onclick = () => {
+                        targetUserId = id;
+                        chatWithName.textContent = userData.name;
+                        chatAvatar.textContent = userData.name.charAt(0);
+                        chatStatus.textContent = userData.online ? '🟢 Online' : '⚪ Offline';
+                        chatArea.classList.remove('hidden');
+                        loadMessages(id);
+                    };
+                } else {
+                    searchResult.innerHTML = '<p style="color: red;">User tidak ditemukan!</p>';
+                }
+            } catch (error) {
+                searchResult.innerHTML = '<p style="color: red;">Error: ' + error.message + '</p>';
+            }
+        };
+
+        // Load Messages
+        function loadMessages(otherId) {
+            if (messagesRef) {
+                messagesRef.off();
+            }
+
+            // Buat chat ID (urutin biar unik)
+            const chatId = currentUser.uid < otherId ? 
+                `${currentUser.uid}_${otherId}` : `${otherId}_${currentUser.uid}`;
+
+            messagesRef = db.ref('chats/' + chatId + '/messages');
+            
+            messagesRef.orderByChild('timestamp').on('value', (snapshot) => {
+                messagesDiv.innerHTML = '';
+                const messages = [];
+                
+                snapshot.forEach((child) => {
+                    messages.push(child.val());
+                });
+
+                // Urutin berdasarkan timestamp
+                messages.sort((a, b) => a.timestamp - b.timestamp);
+
+                if (messages.length === 0) {
+                    messagesDiv.innerHTML = '<p style="text-align: center; color: #999;">Belum ada pesan. Kirim salam! 👋</p>';
+                } else {
+                    messages.forEach(msg => {
+                        const div = document.createElement('div');
+                        div.className = `message ${msg.senderId === currentUser.uid ? 'sent' : 'received'}`;
+                        
+                        const time = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                        
+                        div.innerHTML = `
+                            ${msg.text}
+                            <small>${time}</small>
+                        `;
+                        
+                        messagesDiv.appendChild(div);
+                    });
+                }
+                
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            });
+        }
+
+        // Kirim Pesan
+        sendBtn.onclick = async () => {
+            if (!messageInput.value.trim() || !targetUserId) {
+                showNotif('Pilih user dulu!');
+                return;
+            }
+
+            const chatId = currentUser.uid < targetUserId ? 
+                `${currentUser.uid}_${targetUserId}` : `${targetUserId}_${currentUser.uid}`;
+
+            try {
+                await db.ref('chats/' + chatId + '/messages').push({
+                    text: messageInput.value,
+                    senderId: currentUser.uid,
+                    receiverId: targetUserId,
+                    timestamp: Date.now()
+                });
+
+                messageInput.value = '';
+            } catch (error) {
+                showNotif('Gagal kirim: ' + error.message);
+            }
+        };
+
+        // Enter untuk kirim
+        messageInput.onkeypress = (e) => {
+            if (e.key === 'Enter') {
+                sendBtn.click();
+            }
+        };
+
+        // Cek status online target
+        if (targetUserId) {
+            db.ref('users/' + targetUserId + '/online').on('value', (snapshot) => {
+                chatStatus.textContent = snapshot.val() ? '🟢 Online' : '⚪ Offline';
+            });
+        }
+
+        console.log('RyedzHTC siap digunakan!');
+    </script>
+</body>
+  </html>
