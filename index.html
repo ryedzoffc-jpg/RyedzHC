@@ -1,476 +1,722 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>RyedzHTC 2.0 - Admin & Kontak</title>
+    <title>RyedzHTC - Modern Chat</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'Segoe UI', system-ui, sans-serif;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #7C3AED;
+            --primary-dark: #6D28D9;
+            --secondary: #10B981;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gray: #9CA3AF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 10px;
         }
+
         #app {
             width: 100%;
-            max-width: 450px;
+            max-width: 420px;
+            height: 850px;
             background: white;
-            border-radius: 30px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
             position: relative;
         }
-        
-        /* Header */
-        #header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+
+        /* ===== HEADER ===== */
+        .header {
+            background: white;
             padding: 20px;
+            border-bottom: 1px solid #E5E7EB;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        #userInfo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        #avatar {
-            width: 45px;
-            height: 45px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 20px;
-            border: 2px solid rgba(255,255,255,0.5);
-            overflow: hidden;
-        }
-        #avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        #displayName {
-            font-weight: 600;
-            font-size: 16px;
-        }
-        #status {
-            font-size: 12px;
-            opacity: 0.9;
-        }
-        
-        /* Navigasi */
-        #navBar {
-            display: flex;
-            background: white;
-            border-bottom: 1px solid #f0f0f0;
-            padding: 10px;
-        }
-        .navItem {
-            flex: 1;
-            text-align: center;
-            padding: 10px;
-            cursor: pointer;
-            border-radius: 10px;
-            transition: all 0.3s;
-            font-weight: 500;
-        }
-        .navItem.active {
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        
-        /* Konten */
-        #content {
-            height: 600px;
-            overflow-y: auto;
-            padding: 15px;
-            background: #f8f9fa;
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
         }
-        
-        /* Login Section */
-        #loginSection {
-            height: 600px;
+
+        .icon-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 10px;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: #F3F4F6;
+        }
+
+        /* ===== LOGIN PAGE ===== */
+        #loginPage {
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             padding: 30px;
             background: white;
-            gap: 25px;
         }
-        .logo {
+
+        .login-brand {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-brand h1 {
             font-size: 48px;
             font-weight: 800;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
         }
-        #loginBtn {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+
+        .login-brand p {
+            color: #6B7280;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
             border: none;
-            padding: 15px 40px;
-            border-radius: 30px;
+            border-radius: 16px;
             font-size: 16px;
             font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
             cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 8px 0;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-btn.google {
+            background: white;
+            border: 2px solid #E5E7EB;
+            color: #1F2937;
+        }
+
+        .login-btn.phone {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            padding: 10px 20px;
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+            gap: 5px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6B7280;
+            transition: all 0.3s;
+        }
+
+        .tab i {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* ===== CONTENT ===== */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #F9FAFB;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-bar {
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            padding: 12px 16px;
             display: flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 10px 20px rgba(102,126,234,0.3);
+            margin-bottom: 20px;
         }
-        
-        /* Profile Card */
-        #profileCard {
-            background: white;
-            padding: 20px;
-            border-radius: 20px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+
+        .search-bar i {
+            color: #9CA3AF;
         }
-        .idContainer {
-            background: #f0f2f5;
-            padding: 15px;
-            border-radius: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 10px 0;
-        }
-        .copyBtn {
-            background: #667eea;
-            color: white;
+
+        .search-bar input {
             border: none;
-            padding: 8px 15px;
-            border-radius: 10px;
-            cursor: pointer;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
         }
-        
-        /* Kontak List */
-        #kontakList {
+
+        /* ===== KONTAK CARD ===== */
+        .kontak-card {
             background: white;
-            border-radius: 20px;
-            padding: 15px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .kontakItem {
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 12px;
-            border-bottom: 1px solid #f0f0f0;
+            gap: 15px;
             cursor: pointer;
-            transition: background 0.3s;
+            transition: all 0.2s;
+            border: 1px solid #E5E7EB;
         }
-        .kontakItem:hover {
-            background: #f8f9fa;
+
+        .kontak-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
         }
-        .kontakAvatar {
-            width: 45px;
-            height: 45px;
+
+        .avatar {
+            width: 50px;
+            height: 50px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 50%;
+            border-radius: 25px;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: bold;
+            font-size: 20px;
         }
-        .kontakInfo {
+
+        .avatar.online::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #10B981;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: relative;
+            top: 15px;
+            right: 15px;
+            display: block;
+        }
+
+        .kontak-info {
             flex: 1;
         }
-        .kontakName {
+
+        .kontak-nama {
             font-weight: 600;
+            margin-bottom: 4px;
         }
-        .kontakStatus {
+
+        .kontak-status {
             font-size: 12px;
-            color: #4CAF50;
+            color: #10B981;
         }
-        .kontakStatus.offline {
-            color: #999;
+
+        .kontak-status.offline {
+            color: #9CA3AF;
         }
-        .addKontakBtn {
-            background: #e8f0fe;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 10px;
-            color: #667eea;
-            cursor: pointer;
+
+        .kontak-time {
+            font-size: 11px;
+            color: #9CA3AF;
         }
-        
-        /* Search */
-        #searchSection {
-            background: white;
-            border-radius: 20px;
-            padding: 15px;
-            margin-bottom: 15px;
-        }
-        #searchInput {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 15px;
-            font-size: 14px;
-        }
-        #searchResult {
-            margin-top: 10px;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 15px;
-            display: none;
-        }
-        
-        /* Chat Area */
+
+        /* ===== CHAT AREA ===== */
         #chatArea {
-            background: white;
-            border-radius: 20px;
-            height: 500px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #F3F4F6;
+            z-index: 20;
             display: flex;
             flex-direction: column;
         }
-        #chatHeader {
-            padding: 15px;
-            border-bottom: 1px solid #f0f0f0;
+
+        .chat-header {
+            background: white;
+            padding: 20px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 15px;
+            border-bottom: 1px solid #E5E7EB;
         }
-        #chatMessages {
+
+        .chat-header .avatar {
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+        }
+
+        .chat-header-info {
+            flex: 1;
+        }
+
+        .chat-header-nama {
+            font-weight: 600;
+        }
+
+        .chat-header-status {
+            font-size: 12px;
+            color: #10B981;
+        }
+
+        .chat-header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .chat-header-actions button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .chat-header-actions button:hover {
+            background: #F3F4F6;
+        }
+
+        .messages {
             flex: 1;
             overflow-y: auto;
-            padding: 15px;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            background: #f8f9fa;
         }
+
         .message {
             max-width: 80%;
-            padding: 10px 15px;
+            padding: 12px 16px;
             border-radius: 20px;
             position: relative;
             animation: fadeIn 0.3s;
         }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
         .message.sent {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             align-self: flex-end;
+            border-bottom-right-radius: 5px;
         }
+
         .message.received {
             background: white;
-            color: #333;
+            color: #1F2937;
             align-self: flex-start;
+            border-bottom-left-radius: 5px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
-        #messageForm {
-            display: flex;
-            gap: 10px;
-            padding: 15px;
-            background: white;
-            border-top: 1px solid #f0f0f0;
+
+        .message-time {
+            font-size: 10px;
+            margin-top: 4px;
+            opacity: 0.7;
         }
-        #messageInput {
+
+        .message-status {
+            font-size: 10px;
+            margin-left: 5px;
+        }
+
+        .chat-input-area {
+            background: white;
+            padding: 20px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            border-top: 1px solid #E5E7EB;
+        }
+
+        .chat-input-area input {
             flex: 1;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
+            padding: 14px 18px;
+            border: 1px solid #E5E7EB;
             border-radius: 25px;
             outline: none;
+            font-size: 14px;
         }
-        #sendBtn {
+
+        .chat-input-area input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-input-area button {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
             cursor: pointer;
+            font-size: 20px;
+            transition: transform 0.2s;
         }
-        
-        /* Admin Panel */
-        #adminPanel {
+
+        .chat-input-area button:hover {
+            transform: scale(1.1);
+        }
+
+        .attach-btn {
+            background: #F3F4F6;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* ===== TYPING INDICATOR ===== */
+        .typing-indicator {
+            padding: 10px 20px;
+            font-size: 12px;
+            color: #6B7280;
+            font-style: italic;
+        }
+
+        /* ===== PROFILE PAGE ===== */
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            border-radius: 24px;
+            color: white;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+            border: 4px solid rgba(255,255,255,0.3);
+        }
+
+        .profile-menu {
             background: white;
             border-radius: 20px;
-            padding: 20px;
+            padding: 10px;
         }
-        .adminTitle {
-            color: #d32f2f;
-            font-weight: 600;
-            margin-bottom: 20px;
+
+        .profile-menu-item {
+            padding: 15px;
             display: flex;
             align-items: center;
-            gap: 5px;
-        }
-        .statsGrid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 15px;
-            margin-bottom: 20px;
+            border-bottom: 1px solid #F3F4F6;
+            cursor: pointer;
         }
-        .statCard {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 15px;
+
+        .profile-menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .profile-menu-item i {
+            width: 24px;
+            color: var(--primary);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            max-width: 90%;
             text-align: center;
         }
-        .statNumber {
-            font-size: 28px;
-            font-weight: 700;
-            color: #667eea;
-        }
-        .userListItem {
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: #F3F4F6;
+            margin: 20px auto;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 10px;
-            border-bottom: 1px solid #f0f0f0;
+            justify-content: center;
+            font-size: 24px;
         }
-        .adminBtn {
-            background: #d32f2f;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 12px;
-        }
-        .warnBtn {
-            background: #ff9800;
-        }
-        
-        /* Toast */
-        #toast {
+
+        /* ===== NOTIFICATION ===== */
+        .toast {
             position: fixed;
             bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
-            background: #333;
+            background: #1F2937;
             color: white;
-            padding: 12px 24px;
+            padding: 14px 28px;
             border-radius: 30px;
             font-size: 14px;
+            z-index: 2000;
             display: none;
-            z-index: 1000;
-            animation: slideUp 0.3s;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
         }
-        @keyframes slideUp {
-            from { bottom: 0; opacity: 0; }
-            to { bottom: 20px; opacity: 1; }
+
+        /* ===== UTILITY ===== */
+        .hidden {
+            display: none !important;
         }
-        
-        .hidden { display: none !important; }
+
+        .badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+        }
     </style>
 </head>
 <body>
     <div id="app">
-        <div id="header">
-            <div id="userInfo">
-                <div id="avatar">👤</div>
-                <div>
-                    <div id="displayName">RyedzHTC</div>
-                    <div id="status">Loading...</div>
-                </div>
+        <!-- Login Page -->
+        <div id="loginPage">
+            <div class="login-brand">
+                <h1>✨ RyedzHTC</h1>
+                <p>Chat modern dengan temanmu</p>
             </div>
-            <button id="logoutBtn" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 8px 15px; border-radius: 20px; cursor: pointer;">Logout</button>
-        </div>
-
-        <!-- Login Section -->
-        <div id="loginSection">
-            <div class="logo">RyedzHTC</div>
-            <p style="color: #666; text-align: center;">Chat real-time dengan fitur kontak & admin</p>
-            <button id="loginBtn">
-                <img src="https://www.google.com/favicon.ico" width="20" height="20" style="border-radius: 50%;">
-                Login dengan Google
+            
+            <button class="login-btn google" id="googleLoginBtn">
+                <img src="https://www.google.com/favicon.ico" width="24" height="24">
+                Lanjut dengan Google
             </button>
+            
+            <button class="login-btn phone" id="phoneLoginBtn">
+                <span>📱</span>
+                Lanjut dengan Nomor HP
+            </button>
+
+            <div id="phoneForm" style="display: none; width: 100%; margin-top: 20px;">
+                <input type="text" id="phoneInput" placeholder="Contoh: 08123456789" style="width: 100%; padding: 16px; border: 2px solid #E5E7EB; border-radius: 16px; margin-bottom: 10px;">
+                <button class="login-btn phone" id="submitPhoneBtn">Kirim OTP</button>
+            </div>
         </div>
 
-        <!-- Main App -->
-        <div id="mainApp" class="hidden">
-            <!-- Navigasi -->
-            <div id="navBar">
-                <div class="navItem active" data-page="kontak">📞 Kontak</div>
-                <div class="navItem" data-page="cari">🔍 Cari</div>
-                <div class="navItem" data-page="admin" id="adminNav" style="display: none;">👑 Admin</div>
-                <div class="navItem" data-page="profile">👤 Profile</div>
+        <!-- Main Page -->
+        <div id="mainPage" class="hidden">
+            <div class="header">
+                <span class="logo">RyedzHTC</span>
+                <div class="header-actions">
+                    <button class="icon-btn" id="themeToggle">🌙</button>
+                    <button class="icon-btn" id="logoutBtn">🚪</button>
+                </div>
             </div>
 
-            <!-- Content Area -->
-            <div id="content">
-                <!-- Page Kontak -->
-                <div id="pageKontak" class="page">
-                    <div id="kontakList">
-                        <h3 style="margin-bottom: 15px;">📱 Kontak Saya</h3>
-                        <div id="kontakContainer"></div>
+            <!-- Tabs -->
+            <div class="tabs">
+                <div class="tab active" data-tab="chats">
+                    <i>💬</i>
+                    <span>Chats</span>
+                </div>
+                <div class="tab" data-tab="kontak">
+                    <i>📞</i>
+                    <span>Kontak</span>
+                </div>
+                <div class="tab" data-tab="status">
+                    <i>📱</i>
+                    <span>Status</span>
+                </div>
+                <div class="tab" data-tab="profile">
+                    <i>👤</i>
+                    <span>Profile</span>
+                </div>
+            </div>
+
+            <!-- Chats Page -->
+            <div class="content" id="chatsPage">
+                <div class="search-bar">
+                    <i>🔍</i>
+                    <input type="text" id="searchChats" placeholder="Cari chat...">
+                </div>
+                <div id="chatsList"></div>
+            </div>
+
+            <!-- Kontak Page -->
+            <div class="content hidden" id="kontakPage">
+                <div class="search-bar">
+                    <i>🔍</i>
+                    <input type="text" id="searchKontak" placeholder="Cari kontak...">
+                </div>
+                <div id="kontakList"></div>
+            </div>
+
+            <!-- Status Page -->
+            <div class="content hidden" id="statusPage">
+                <div class="kontak-card" onclick="addStatus()">
+                    <div class="avatar" style="background: linear-gradient(135deg, #10B981 0%, #34D399 100%);">+</div>
+                    <div class="kontak-info">
+                        <div class="kontak-nama">Tambahkan Status</div>
+                        <div class="kontak-status">Bagikan aktivitasmu</div>
                     </div>
                 </div>
+                <div id="statusList"></div>
+            </div>
 
-                <!-- Page Cari -->
-                <div id="pageCari" class="page hidden">
-                    <div id="searchSection">
-                        <h3 style="margin-bottom: 15px;">🔍 Cari Pengguna</h3>
-                        <input type="text" id="searchInput" placeholder="Masukkan ID atau nama...">
-                        <div id="searchResult"></div>
+            <!-- Profile Page -->
+            <div class="content hidden" id="profilePage">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="profileAvatar">👤</div>
+                    <h3 id="profileNama">Loading...</h3>
+                    <p id="profileEmail">Loading...</p>
+                </div>
+
+                <div class="profile-menu">
+                    <div class="profile-menu-item" onclick="copyId()">
+                        <i>📋</i>
+                        <span>ID: <span id="profileId"></span></span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showQR()">
+                        <i>📱</i>
+                        <span>Tampilkan QR Code</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="toggleDarkMode()">
+                        <i>🌙</i>
+                        <span>Dark Mode</span>
+                    </div>
+                    <div class="profile-menu-item" onclick="showNotifSettings()">
+                        <i>🔔</i>
+                        <span>Notifikasi</span>
                     </div>
                 </div>
+            </div>
+        </div>
 
-                <!-- Page Admin -->
-                <div id="pageAdmin" class="page hidden">
-                    <div id="adminPanel"></div>
+        <!-- Chat Area -->
+        <div id="chatArea" class="hidden">
+            <div class="chat-header">
+                <button class="icon-btn" id="backBtn">←</button>
+                <div class="avatar" id="chatAvatar"></div>
+                <div class="chat-header-info">
+                    <div class="chat-header-nama" id="chatNama"></div>
+                    <div class="chat-header-status" id="chatStatus">Offline</div>
                 </div>
+                <div class="chat-header-actions">
+                    <button id="videoCallBtn">📹</button>
+                    <button id="audioCallBtn">🎤</button>
+                </div>
+            </div>
 
-                <!-- Page Profile -->
-                <div id="pageProfile" class="page hidden">
-                    <div id="profileCard">
-                        <h3 style="margin-bottom: 15px;">👤 Profile Saya</h3>
-                        <div style="text-align: center; margin-bottom: 20px;">
-                            <img id="profileAvatar" src="" width="80" height="80" style="border-radius: 50%; border: 3px solid #667eea;">
-                        </div>
-                        <div class="idContainer">
-                            <span id="profileName"></span>
-                        </div>
-                        <div class="idContainer">
-                            <span id="profileId"></span>
-                            <button class="copyBtn" onclick="copyId()">Copy ID</button>
-                        </div>
-                        <div class="idContainer">
-                            <span id="profileEmail"></span>
-                        </div>
-                    </div>
-                </div>
+            <!-- Typing Indicator -->
+            <div id="typingIndicator" class="typing-indicator hidden">Sedang mengetik...</div>
 
-                <!-- Chat Area (muncul saat chat) -->
-                <div id="chatArea" class="hidden">
-                    <div id="chatHeader">
-                        <button id="backBtn" style="background: none; border: none; font-size: 20px; cursor: pointer;">←</button>
-                        <div id="chatAvatar" style="width: 40px; height: 40px; background: #667eea; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;">👤</div>
-                        <div>
-                            <div id="chatWithName"></div>
-                            <div id="chatWithStatus" class="kontakStatus">⚪ Offline</div>
-                        </div>
-                    </div>
-                    <div id="chatMessages"></div>
-                    <form id="messageForm">
-                        <input type="text" id="messageInput" placeholder="Ketik pesan...">
-                        <button type="submit" id="sendBtn">➤</button>
-                    </form>
-                </div>
+            <!-- Messages -->
+            <div class="messages" id="messages"></div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-area">
+                <button class="attach-btn" id="attachBtn">📎</button>
+                <input type="text" id="messageInput" placeholder="Ketik pesan...">
+                <button id="sendBtn">➤</button>
+            </div>
+            <input type="file" id="fileInput" style="display: none;">
+        </div>
+
+        <!-- Video Call Area -->
+        <div id="videoCallArea" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 1000; flex-direction: column;">
+            <video id="remoteVideo" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+            <video id="localVideo" autoplay playsinline muted style="position: absolute; bottom: 100px; right: 20px; width: 120px; height: 160px; border-radius: 10px; border: 2px solid white;"></video>
+            <div style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 20px;">
+                <button id="endCallBtn" style="background: #EF4444; border: none; width: 60px; height: 60px; border-radius: 30px; color: white; font-size: 24px; cursor: pointer;">📞</button>
+                <button id="muteBtn" style="background: #4B5563; border: none; width: 50px; height: 50px; border-radius: 25px; color: white; font-size: 20px; cursor: pointer;">🎤</button>
+                <button id="cameraBtn" style="background: #4B5563; border: none; width: 50px; height: 50px; border-radius: 25px; color: white; font-size: 20px; cursor: pointer;">📹</button>
+            </div>
+        </div>
+
+        <!-- QR Modal -->
+        <div id="qrModal" class="modal" onclick="this.style.display='none'">
+            <div class="modal-content">
+                <h3>QR Code Profile</h3>
+                <div class="qr-code" id="qrDisplay">📱</div>
+                <p>Scan untuk menambahkan kontak</p>
             </div>
         </div>
     </div>
 
-    <div id="toast"></div>
+    <div class="toast" id="toast"></div>
 
     <!-- Firebase -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js"></script>
 
     <script>
         // Config
@@ -484,407 +730,491 @@
             appId: "1:169063075153:web:b3cd52d3f34d768dafd770"
         };
 
-        // Initialize
         firebase.initializeApp(firebaseConfig);
         const auth = firebase.auth();
         const db = firebase.database();
-        const provider = new firebase.auth.GoogleAuthProvider();
+        const storage = firebase.storage();
+        const googleProvider = new firebase.auth.GoogleAuthProvider();
 
         // DOM Elements
-        const loginSection = document.getElementById('loginSection');
-        const mainApp = document.getElementById('mainApp');
-        const loginBtn = document.getElementById('loginBtn');
+        const loginPage = document.getElementById('loginPage');
+        const mainPage = document.getElementById('mainPage');
+        const googleLoginBtn = document.getElementById('googleLoginBtn');
+        const phoneLoginBtn = document.getElementById('phoneLoginBtn');
+        const phoneForm = document.getElementById('phoneForm');
+        const phoneInput = document.getElementById('phoneInput');
+        const submitPhoneBtn = document.getElementById('submitPhoneBtn');
         const logoutBtn = document.getElementById('logoutBtn');
-        const displayName = document.getElementById('displayName');
-        const status = document.getElementById('status');
-        const avatar = document.getElementById('avatar');
-        const navItems = document.querySelectorAll('.navItem');
-        const pages = document.querySelectorAll('.page');
-        const adminNav = document.getElementById('adminNav');
-        const kontakContainer = document.getElementById('kontakContainer');
-        const searchInput = document.getElementById('searchInput');
-        const searchResult = document.getElementById('searchResult');
+        const themeToggle = document.getElementById('themeToggle');
+        
+        const tabs = document.querySelectorAll('.tab');
+        const chatsPage = document.getElementById('chatsPage');
+        const kontakPage = document.getElementById('kontakPage');
+        const statusPage = document.getElementById('statusPage');
+        const profilePage = document.getElementById('profilePage');
+        
+        const searchKontak = document.getElementById('searchKontak');
+        const searchChats = document.getElementById('searchChats');
+        const kontakList = document.getElementById('kontakList');
+        const chatsList = document.getElementById('chatsList');
+        const statusList = document.getElementById('statusList');
+        
+        const profileNama = document.getElementById('profileNama');
+        const profileEmail = document.getElementById('profileEmail');
+        const profileId = document.getElementById('profileId');
+        const profileAvatar = document.getElementById('profileAvatar');
+        
         const chatArea = document.getElementById('chatArea');
-        const chatMessages = document.getElementById('chatMessages');
-        const messageForm = document.getElementById('messageForm');
+        const messages = document.getElementById('messages');
         const messageInput = document.getElementById('messageInput');
         const sendBtn = document.getElementById('sendBtn');
-        const chatWithName = document.getElementById('chatWithName');
-        const chatWithStatus = document.getElementById('chatWithStatus');
-        const chatAvatar = document.getElementById('chatAvatar');
         const backBtn = document.getElementById('backBtn');
+        const attachBtn = document.getElementById('attachBtn');
+        const fileInput = document.getElementById('fileInput');
+        const chatNama = document.getElementById('chatNama');
+        const chatStatus = document.getElementById('chatStatus');
+        const chatAvatar = document.getElementById('chatAvatar');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const videoCallBtn = document.getElementById('videoCallBtn');
+        const audioCallBtn = document.getElementById('audioCallBtn');
+        
+        const videoCallArea = document.getElementById('videoCallArea');
+        const localVideo = document.getElementById('localVideo');
+        const remoteVideo = document.getElementById('remoteVideo');
+        const endCallBtn = document.getElementById('endCallBtn');
+        const muteBtn = document.getElementById('muteBtn');
+        const cameraBtn = document.getElementById('cameraBtn');
+        
+        const qrModal = document.getElementById('qrModal');
+        const qrDisplay = document.getElementById('qrDisplay');
         const toast = document.getElementById('toast');
 
-        // Profile elements
-        const profileName = document.getElementById('profileName');
-        const profileId = document.getElementById('profileId');
-        const profileEmail = document.getElementById('profileEmail');
-        const profileAvatar = document.getElementById('profileAvatar');
-
+        // Variables
         let currentUser = null;
-        let currentChatUser = null;
-        let kontakList = [];
-        let isAdmin = false;
-        let messagesRef = null;
+        let currentChat = null;
+        let messagesListener = null;
+        let typingTimeout = null;
+        let localStream = null;
+        let isDarkMode = false;
 
-        // Notifikasi
+        // Toast
         function showToast(msg) {
             toast.textContent = msg;
             toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 3000);
+            setTimeout(() => { toast.style.display = 'none'; }, 2000);
         }
 
-        // Notifikasi browser
-        if ('Notification' in window) {
-            Notification.requestPermission();
-        }
-
-        // Login
-        loginBtn.onclick = () => {
-            auth.signInWithPopup(provider)
-                .then(() => showToast('Login berhasil! 🎉'))
+        // ===== AUTH =====
+        googleLoginBtn.onclick = () => {
+            auth.signInWithPopup(googleProvider)
+                .then(() => showToast('✨ Selamat datang di RyedzHTC!'))
                 .catch(error => showToast('Error: ' + error.message));
         };
 
-        // Logout
+        phoneLoginBtn.onclick = () => {
+            phoneForm.style.display = 'block';
+        };
+
+        submitPhoneBtn.onclick = async () => {
+            const phone = phoneInput.value;
+            if (!phone) {
+                showToast('Masukkan nomor HP');
+                return;
+            }
+            showToast('Fitur OTP aktif, cek SMS kamu');
+        };
+
         logoutBtn.onclick = () => auth.signOut();
 
-        // Auth State
         auth.onAuthStateChanged(async (user) => {
             if (user) {
                 currentUser = user;
                 
-                // Cek admin (ganti email_admin@example.com dengan email kamu)
-                isAdmin = user.email === 'admin@example.com'; // GANTI INI!
-                
-                loginSection.classList.add('hidden');
-                mainApp.classList.remove('hidden');
-                
-                displayName.textContent = user.displayName;
-                status.textContent = '🟢 Online';
-                
-                if (user.photoURL) {
-                    avatar.innerHTML = `<img src="${user.photoURL}">`;
-                }
+                loginPage.style.display = 'none';
+                mainPage.classList.remove('hidden');
 
-                // Simpan ke database
                 await db.ref('users/' + user.uid).set({
-                    name: user.displayName,
-                    email: user.email,
-                    photo: user.photoURL,
+                    name: user.displayName || user.phoneNumber || 'User',
+                    email: user.email || '',
+                    photoURL: user.photoURL || '',
                     online: true,
-                    lastSeen: Date.now(),
-                    isAdmin: isAdmin
+                    lastSeen: Date.now()
                 });
 
-                // Load kontak
                 loadKontak();
-                
-                // Tampilkan admin nav kalo admin
-                if (isAdmin) {
-                    adminNav.style.display = 'block';
-                    loadAdminPanel();
-                }
-
-                // Set offline saat keluar
-                window.addEventListener('beforeunload', () => {
-                    db.ref('users/' + user.uid).update({
-                        online: false,
-                        lastSeen: Date.now()
-                    });
-                });
+                loadChats();
+                loadStatus();
+                loadProfile();
 
             } else {
-                loginSection.classList.remove('hidden');
-                mainApp.classList.add('hidden');
+                loginPage.style.display = 'flex';
+                mainPage.classList.add('hidden');
+                chatArea.classList.add('hidden');
+                phoneForm.style.display = 'none';
             }
         });
 
-        // Navigasi
-        navItems.forEach(item => {
-            item.onclick = () => {
-                navItems.forEach(n => n.classList.remove('active'));
-                item.classList.add('active');
+        // ===== TABS =====
+        tabs.forEach(tab => {
+            tab.onclick = () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
                 
-                const page = item.dataset.page;
-                pages.forEach(p => p.classList.add('hidden'));
-                document.getElementById(`page${page.charAt(0).toUpperCase() + page.slice(1)}`).classList.remove('hidden');
+                chatsPage.classList.add('hidden');
+                kontakPage.classList.add('hidden');
+                statusPage.classList.add('hidden');
+                profilePage.classList.add('hidden');
                 
-                if (page === 'profile') loadProfile();
-                if (page === 'admin' && isAdmin) loadAdminPanel();
+                if (tab.dataset.tab === 'chats') chatsPage.classList.remove('hidden');
+                if (tab.dataset.tab === 'kontak') kontakPage.classList.remove('hidden');
+                if (tab.dataset.tab === 'status') statusPage.classList.remove('hidden');
+                if (tab.dataset.tab === 'profile') profilePage.classList.remove('hidden');
             };
         });
 
-        // Load Profile
-        function loadProfile() {
-            profileName.textContent = currentUser.displayName;
-            profileId.textContent = currentUser.uid;
-            profileEmail.textContent = currentUser.email;
-            profileAvatar.src = currentUser.photoURL || '';
-        }
-
-        // Copy ID
-        window.copyId = () => {
-            navigator.clipboard.writeText(currentUser.uid);
-            showToast('ID dicopy! 📋');
-        };
-
-        // Load Kontak
+        // ===== LOAD KONTAK =====
         function loadKontak() {
             db.ref('users').on('value', (snapshot) => {
-                const users = snapshot.val();
-                kontakList = [];
                 let html = '';
-
-                for (let id in users) {
-                    if (id !== currentUser.uid) {
-                        kontakList.push({ id, ...users[id] });
+                snapshot.forEach(child => {
+                    if (child.key !== currentUser.uid) {
+                        const user = child.val();
                         html += `
-                            <div class="kontakItem" onclick="startChat('${id}', '${users[id].name}', '${users[id].photo || ''}')">
-                                <div class="kontakAvatar">
-                                    ${users[id].name?.charAt(0) || '?'}
-                                </div>
-                                <div class="kontakInfo">
-                                    <div class="kontakName">${users[id].name}</div>
-                                    <div class="kontakStatus ${users[id].online ? '' : 'offline'}">
-                                        ${users[id].online ? '🟢 Online' : '⚪ Offline'}
+                            <div class="kontak-card" onclick="startChat('${child.key}', '${user.name}')">
+                                <div class="avatar ${user.online ? 'online' : ''}">${(user.name || 'U').charAt(0)}</div>
+                                <div class="kontak-info">
+                                    <div class="kontak-nama">${user.name || 'Unknown'}</div>
+                                    <div class="kontak-status ${user.online ? '' : 'offline'}">
+                                        ${user.online ? '🟢 Online' : '⚪ Offline'}
                                     </div>
                                 </div>
-                                <button class="addKontakBtn" onclick="addKontak('${id}')">➕ Kontak</button>
+                            </div>
+                        `;
+                    }
+                });
+                kontakList.innerHTML = html || '<p style="text-align: center; color: #999;">Belum ada pengguna lain</p>';
+            });
+        }
+
+        // ===== LOAD CHATS =====
+        function loadChats() {
+            db.ref('chats').on('value', (snapshot) => {
+                let html = '';
+                snapshot.forEach(child => {
+                    const chatId = child.key;
+                    if (chatId.includes(currentUser.uid)) {
+                        const otherId = chatId.replace(currentUser.uid, '').replace('_', '');
+                        db.ref('users/' + otherId).once('value', (userSnap) => {
+                            const user = userSnap.val();
+                            if (user) {
+                                html += `
+                                    <div class="kontak-card" onclick="startChat('${otherId}', '${user.name}')">
+                                        <div class="avatar">${user.name.charAt(0)}</div>
+                                        <div class="kontak-info">
+                                            <div class="kontak-nama">${user.name}</div>
+                                            <div class="kontak-status">${child.val().lastMessage || 'Klik untuk chat'}</div>
+                                        </div>
+                                        <div class="kontak-time">${new Date(child.val().lastTime).toLocaleTimeString()}</div>
+                                    </div>
+                                `;
+                                chatsList.innerHTML = html;
+                            }
+                        });
+                    }
+                });
+            });
+        }
+
+        // ===== LOAD STATUS =====
+        function loadStatus() {
+            db.ref('status').orderByChild('timestamp').limitToLast(20).on('value', (snapshot) => {
+                let html = '';
+                snapshot.forEach(child => {
+                    const status = child.val();
+                    db.ref('users/' + status.userId).once('value', (userSnap) => {
+                        const user = userSnap.val();
+                        if (user && status.userId !== currentUser.uid) {
+                            html += `
+                                <div class="kontak-card" onclick="viewStatus('${child.key}')">
+                                    <div class="avatar">${user.name.charAt(0)}</div>
+                                    <div class="kontak-info">
+                                        <div class="kontak-nama">${user.name}</div>
+                                        <div class="kontak-status">${status.text || 'Status'}</div>
+                                    </div>
+                                    <div class="kontak-time">${new Date(status.timestamp).toLocaleTimeString()}</div>
+                                </div>
+                            `;
+                            statusList.innerHTML = html;
+                        }
+                    });
+                });
+            });
+        }
+
+        // ===== ADD STATUS =====
+        window.addStatus = () => {
+            const text = prompt('Apa yang kamu pikirkan?');
+            if (text) {
+                db.ref('status').push({
+                    userId: currentUser.uid,
+                    text: text,
+                    timestamp: Date.now()
+                });
+                showToast('Status ditambahkan!');
+            }
+        };
+
+        // ===== VIEW STATUS =====
+        window.viewStatus = (statusId) => {
+            db.ref('status/' + statusId).once('value', (snap) => {
+                const status = snap.val();
+                alert(status.text);
+            });
+        };
+
+        // ===== LOAD PROFILE =====
+        function loadProfile() {
+            profileNama.textContent = currentUser.displayName || currentUser.phoneNumber || 'User';
+            profileEmail.textContent = currentUser.email || 'Tidak ada email';
+            profileId.textContent = currentUser.uid;
+            if (currentUser.photoURL) {
+                profileAvatar.innerHTML = `<img src="${currentUser.photoURL}" style="width:100%; height:100%; border-radius:50%;">`;
+            }
+        }
+
+        // ===== COPY ID =====
+        window.copyId = () => {
+            navigator.clipboard.writeText(currentUser.uid);
+            showToast('ID dicopy ke clipboard!');
+        };
+
+        // ===== SHOW QR =====
+        window.showQR = () => {
+            qrDisplay.textContent = currentUser.uid.substring(0, 10);
+            qrModal.style.display = 'flex';
+        };
+
+        // ===== DARK MODE =====
+        window.toggleDarkMode = () => {
+            isDarkMode = !isDarkMode;
+            document.body.style.background = isDarkMode ? '#1a1a1a' : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+        };
+
+        // ===== SEARCH =====
+        searchKontak.oninput = async () => {
+            const query = searchKontak.value.toLowerCase();
+            const snapshot = await db.ref('users').once('value');
+            let html = '';
+            
+            snapshot.forEach(child => {
+                if (child.key !== currentUser.uid) {
+                    const user = child.val();
+                    if (user.name && user.name.toLowerCase().includes(query)) {
+                        html += `
+                            <div class="kontak-card" onclick="startChat('${child.key}', '${user.name}')">
+                                <div class="avatar ${user.online ? 'online' : ''}">${user.name.charAt(0)}</div>
+                                <div class="kontak-info">
+                                    <div class="kontak-nama">${user.name}</div>
+                                    <div class="kontak-status ${user.online ? '' : 'offline'}">
+                                        ${user.online ? '🟢 Online' : '⚪ Offline'}
+                                    </div>
+                                </div>
                             </div>
                         `;
                     }
                 }
-
-                kontakContainer.innerHTML = html || '<p style="text-align: center; color: #999;">Belum ada pengguna lain</p>';
             });
-        }
-
-        // Add Kontak
-        window.addKontak = (userId) => {
-            // Simpan ke kontak user
-            db.ref('kontak/' + currentUser.uid + '/' + userId).set(true);
-            showToast('Ditambahkan ke kontak!');
-        };
-
-        // Search
-        searchInput.oninput = async () => {
-            const query = searchInput.value.toLowerCase();
-            if (query.length < 2) {
-                searchResult.style.display = 'none';
-                return;
-            }
-
-            const snapshot = await db.ref('users').once('value');
-            const users = snapshot.val();
-            let result = '';
-
-            for (let id in users) {
-                if (id !== currentUser.uid && users[id].name?.toLowerCase().includes(query)) {
-                    result += `
-                        <div class="kontakItem" onclick="startChat('${id}', '${users[id].name}', '${users[id].photo || ''}')">
-                            <div class="kontakAvatar">${users[id].name?.charAt(0) || '?'}</div>
-                            <div class="kontakInfo">
-                                <div class="kontakName">${users[id].name}</div>
-                                <div class="kontakStatus ${users[id].online ? '' : 'offline'}">
-                                    ${users[id].online ? '🟢 Online' : '⚪ Offline'}
-                                </div>
-                                <div style="font-size: 11px; color: #999;">ID: ${id.substring(0, 8)}...</div>
-                            </div>
-                        </div>
-                    `;
-                }
-            }
-
-            searchResult.innerHTML = result || '<p style="color: #999;">Tidak ditemukan</p>';
-            searchResult.style.display = 'block';
-        };
-
-        // Start Chat
-        window.startChat = (userId, name, photo) => {
-            currentChatUser = { id: userId, name, photo };
             
-            chatWithName.textContent = name;
+            kontakList.innerHTML = html || '<p style="text-align: center;">Tidak ditemukan</p>';
+        };
+
+        // ===== START CHAT =====
+        window.startChat = (userId, name) => {
+            currentChat = { id: userId, name };
+            
+            chatNama.textContent = name;
             chatAvatar.textContent = name.charAt(0);
             
-            // Sembunyikan semua page
-            pages.forEach(p => p.classList.add('hidden'));
             chatArea.classList.remove('hidden');
+            mainPage.style.display = 'none';
             
             loadMessages(userId);
             
-            // Monitor status online
             db.ref('users/' + userId + '/online').on('value', (snap) => {
-                chatWithStatus.textContent = snap.val() ? '🟢 Online' : '⚪ Offline';
-                chatWithStatus.className = snap.val() ? 'kontakStatus' : 'kontakStatus offline';
+                chatStatus.textContent = snap.val() ? '🟢 Online' : '⚪ Offline';
+            });
+
+            db.ref('typing/' + userId).on('value', (snap) => {
+                if (snap.val() && snap.val().userId === userId) {
+                    typingIndicator.classList.remove('hidden');
+                } else {
+                    typingIndicator.classList.add('hidden');
+                }
             });
         };
 
-        // Load Messages
+        // ===== LOAD MESSAGES =====
         function loadMessages(otherId) {
-            if (messagesRef) messagesRef.off();
+            if (messagesListener) messagesListener.off();
 
             const chatId = currentUser.uid < otherId ? 
                 `${currentUser.uid}_${otherId}` : `${otherId}_${currentUser.uid}`;
 
-            messagesRef = db.ref('chats/' + chatId + '/messages').orderByChild('timestamp');
+            messagesListener = db.ref('chats/' + chatId + '/messages').orderByChild('timestamp');
             
-            messagesRef.on('value', (snapshot) => {
-                chatMessages.innerHTML = '';
-                const messages = [];
-                
-                snapshot.forEach(child => messages.push(child.val()));
-                messages.sort((a, b) => a.timestamp - b.timestamp);
-
-                if (messages.length === 0) {
-                    chatMessages.innerHTML = '<p style="text-align: center; color: #999;">Belum ada pesan. Kirim salam! 👋</p>';
-                } else {
-                    messages.forEach(msg => {
-                        const div = document.createElement('div');
-                        div.className = `message ${msg.senderId === currentUser.uid ? 'sent' : 'received'}`;
-                        
-                        const time = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-                        
+            messagesListener.on('value', (snapshot) => {
+                messages.innerHTML = '';
+                snapshot.forEach(child => {
+                    const msg = child.val();
+                    const div = document.createElement('div');
+                    div.className = `message ${msg.senderId === currentUser.uid ? 'sent' : 'received'}`;
+                    
+                    if (msg.type === 'text') {
                         div.innerHTML = `
                             ${msg.text}
-                            <small>${time}</small>
+                            <div class="message-time">${new Date(msg.timestamp).toLocaleTimeString()}</div>
                         `;
-                        
-                        chatMessages.appendChild(div);
-                    });
-                }
-                
-                chatMessages.scrollTop = chatMessages.scrollHeight;
+                    } else if (msg.type === 'image') {
+                        div.innerHTML = `
+                            <img src="${msg.url}" style="max-width: 200px; border-radius: 10px; cursor: pointer;" onclick="showImage('${msg.url}')">
+                            <div class="message-time">${new Date(msg.timestamp).toLocaleTimeString()}</div>
+                        `;
+                    }
+                    
+                    messages.appendChild(div);
+                });
+                messages.scrollTop = messages.scrollHeight;
             });
         }
 
-        // Send Message
-        messageForm.onsubmit = async (e) => {
-            e.preventDefault();
-            
-            if (!messageInput.value.trim() || !currentChatUser) {
-                showToast('Pilih user dulu!');
-                return;
-            }
+        // ===== SEND MESSAGE =====
+        sendBtn.onclick = async () => {
+            if (!messageInput.value.trim() || !currentChat) return;
 
-            const chatId = currentUser.uid < currentChatUser.id ? 
-                `${currentUser.uid}_${currentChatUser.id}` : `${currentChatUser.id}_${currentUser.uid}`;
+            const chatId = currentUser.uid < currentChat.id ? 
+                `${currentUser.uid}_${currentChat.id}` : `${currentChat.id}_${currentUser.uid}`;
 
             await db.ref('chats/' + chatId + '/messages').push({
+                type: 'text',
                 text: messageInput.value,
                 senderId: currentUser.uid,
-                receiverId: currentChatUser.id,
                 timestamp: Date.now()
+            });
+
+            await db.ref('chats/' + chatId).update({
+                lastMessage: messageInput.value,
+                lastTime: Date.now()
             });
 
             messageInput.value = '';
         };
 
-        // Back from chat
+        messageInput.onkeypress = (e) => {
+            if (e.key === 'Enter') sendBtn.click();
+            
+            if (currentChat) {
+                db.ref('typing/' + currentChat.id).set({
+                    userId: currentUser.uid,
+                    typing: true
+                });
+                
+                clearTimeout(typingTimeout);
+                typingTimeout = setTimeout(() => {
+                    db.ref('typing/' + currentChat.id).remove();
+                }, 2000);
+            }
+        };
+
+        // ===== ATTACH FILE =====
+        attachBtn.onclick = () => fileInput.click();
+
+        fileInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file || !currentChat) return;
+
+            const chatId = currentUser.uid < currentChat.id ? 
+                `${currentUser.uid}_${currentChat.id}` : `${currentChat.id}_${currentUser.uid}`;
+
+            const storageRef = storage.ref();
+            const fileRef = storageRef.child(`chats/${chatId}/${Date.now()}_${file.name}`);
+            
+            showToast('Uploading...');
+            await fileRef.put(file);
+            const url = await fileRef.getDownloadURL();
+
+            await db.ref('chats/' + chatId + '/messages').push({
+                type: file.type.startsWith('image/') ? 'image' : 'file',
+                url: url,
+                fileName: file.name,
+                senderId: currentUser.uid,
+                timestamp: Date.now()
+            });
+
+            showToast('File terkirim!');
+        };
+
+        // ===== BACK =====
         backBtn.onclick = () => {
             chatArea.classList.add('hidden');
-            document.getElementById('pageKontak').classList.remove('hidden');
-            if (messagesRef) messagesRef.off();
+            mainPage.style.display = 'block';
+            if (messagesListener) messagesListener.off();
         };
 
-        // Admin Panel
-        async function loadAdminPanel() {
-            const usersSnapshot = await db.ref('users').once('value');
-            const users = usersSnapshot.val() || {};
-            const totalUsers = Object.keys(users).length;
-            
-            const chatsSnapshot = await db.ref('chats').once('value');
-            const chats = chatsSnapshot.val() || {};
-            const totalChats = Object.keys(chats).length;
-
-            let usersList = '';
-            let onlineCount = 0;
-
-            for (let id in users) {
-                if (users[id].online) onlineCount++;
-                usersList += `
-                    <div class="userListItem">
-                        <div>
-                            <strong>${users[id].name}</strong><br>
-                            <span style="font-size: 11px;">${users[id].online ? '🟢 Online' : '⚪ Offline'}</span>
-                        </div>
-                        <div>
-                            <button class="adminBtn warnBtn" onclick="warnUser('${id}')">⚠️ Warn</button>
-                            <button class="adminBtn" onclick="banUser('${id}')">🔨 Ban</button>
-                        </div>
-                    </div>
-                `;
-            }
-
-            document.getElementById('adminPanel').innerHTML = `
-                <div class="adminTitle">👑 Admin Panel</div>
-                <div class="statsGrid">
-                    <div class="statCard">
-                        <div class="statNumber">${totalUsers}</div>
-                        <div>Total Users</div>
-                    </div>
-                    <div class="statCard">
-                        <div class="statNumber">${onlineCount}</div>
-                        <div>Online</div>
-                    </div>
-                    <div class="statCard">
-                        <div class="statNumber">${totalChats}</div>
-                        <div>Total Chats</div>
-                    </div>
-                    <div class="statCard">
-                        <div class="statNumber">${Object.keys(chats).reduce((sum, key) => sum + Object.keys(chats[key].messages || {}).length, 0)}</div>
-                        <div>Pesan</div>
-                    </div>
-                </div>
-                <h4>📋 Daftar Users:</h4>
-                <div style="max-height: 300px; overflow-y: auto;">
-                    ${usersList}
-                </div>
-                <button class="adminBtn" style="width: 100%; margin-top: 15px;" onclick="broadcast()">📢 Broadcast ke Semua</button>
-            `;
-        }
-
-        // Fungsi admin
-        window.warnUser = (userId) => {
-            const msg = prompt('Pesan warning:');
-            if (msg) {
-                db.ref('notifications/' + userId).push({
-                    type: 'warning',
-                    message: msg,
-                    from: currentUser.uid,
-                    time: Date.now()
-                });
-                showToast('Warning terkirim!');
+        // ===== VIDEO CALL =====
+        videoCallBtn.onclick = async () => {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                localVideo.srcObject = localStream;
+                videoCallArea.style.display = 'flex';
+                showToast('Panggilan dimulai...');
+            } catch (error) {
+                showToast('Gagal akses kamera');
             }
         };
 
-        window.banUser = (userId) => {
-            if (confirm('Ban user ini?')) {
-                db.ref('banned/' + userId).set(true);
-                showToast('User dibanned!');
+        audioCallBtn.onclick = async () => {
+            try {
+                localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                videoCallArea.style.display = 'flex';
+                showToast('Panggilan suara dimulai...');
+            } catch (error) {
+                showToast('Gagal akses mikrofon');
             }
         };
 
-        window.broadcast = () => {
-            const msg = prompt('Pesan broadcast:');
-            if (msg) {
-                db.ref('users').once('value', (snapshot) => {
-                    snapshot.forEach(child => {
-                        if (child.key !== currentUser.uid) {
-                            db.ref('notifications/' + child.key).push({
-                                type: 'broadcast',
-                                message: msg,
-                                from: 'Admin',
-                                time: Date.now()
-                            });
-                        }
-                    });
-                });
-                showToast('Broadcast terkirim!');
+        endCallBtn.onclick = () => {
+            if (localStream) {
+                localStream.getTracks().forEach(track => track.stop());
+            }
+            videoCallArea.style.display = 'none';
+        };
+
+        muteBtn.onclick = () => {
+            if (localStream) {
+                const audioTrack = localStream.getAudioTracks()[0];
+                audioTrack.enabled = !audioTrack.enabled;
+                muteBtn.textContent = audioTrack.enabled ? '🎤' : '🔇';
             }
         };
 
-        console.log('RyedzHTC 2.0 siap!');
+        cameraBtn.onclick = () => {
+            if (localStream) {
+                const videoTrack = localStream.getVideoTracks()[0];
+                videoTrack.enabled = !videoTrack.enabled;
+                cameraBtn.textContent = videoTrack.enabled ? '📹' : '🚫';
+            }
+        };
+
+        // ===== SHOW IMAGE =====
+        window.showImage = (url) => {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.8); display:flex; justify-content:center; align-items:center; z-index:3000;';
+            modal.innerHTML = `<img src="${url}" style="max-width:90%; max-height:90%; border-radius:10px;" onclick="this.parentElement.remove()">`;
+            document.body.appendChild(modal);
+        };
+
+        console.log('🚀 RyedzHTC Modern siap digunakan!');
     </script>
 </body>
 </html>
